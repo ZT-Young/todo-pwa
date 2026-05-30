@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="待办清单">
+  <meta name="theme-color" content="#4F46E5">
+  <title>待办清单</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部统计 -->
+    <header class="header">
+      <h1>待办清单</h1>
+      <p class="stats" id="stats">0 个待办 · 0 个已完成</p>
+    </header>
+
+    <!-- 添加待办 -->
+    <div class="add-bar">
+      <input type="text" id="todoInput" placeholder="添加新待办..." maxlength="100">
+      <select id="prioritySelect">
+        <option value="normal">普通</option>
+        <option value="important">重要</option>
+        <option value="urgent">紧急</option>
+      </select>
+      <button id="addBtn" aria-label="添加">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- 筛选标签 -->
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">全部</button>
+      <button class="filter-btn" data-filter="pending">待办</button>
+      <button class="filter-btn" data-filter="done">已完成</button>
+    </div>
+
+    <!-- 待办列表 -->
+    <ul class="todo-list" id="todoList"></ul>
+
+    <!-- 空状态 -->
+    <div class="empty" id="emptyState">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5">
+        <path d="M9 11l3 3L22 4"></path>
+        <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
+      </svg>
+      <p>暂无待办事项</p>
+    </div>
+
+    <!-- 底部操作 -->
+    <footer class="footer" id="footer" style="display:none">
+      <button id="clearDone">清除已完成</button>
+      <button id="clearAll">清空全部</button>
+    </footer>
+  </div>
+
+  <!-- 编辑弹窗 -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal">
+      <h3>编辑待办</h3>
+      <input type="text" id="editInput" maxlength="100">
+      <select id="editPriority">
+        <option value="normal">普通</option>
+        <option value="important">重要</option>
+        <option value="urgent">紧急</option>
+      </select>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="editCancel">取消</button>
+        <button class="btn-save" id="editSave">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
